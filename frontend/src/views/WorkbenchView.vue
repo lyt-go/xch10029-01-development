@@ -15,6 +15,9 @@
       </div>
     </header>
 
+    <!-- 应急方案工作台：预警依据领用核对、分段资格与本班唯一启动办理 -->
+    <EmergencyLaunchPanel v-if="meta.key === 'emergency_plan'" @changed="reload" />
+
     <div class="stat-row">
       <article v-for="item in stats" :key="item.label" class="stat-card">
         <span class="stat-label">{{ item.label }}</span>
@@ -104,6 +107,7 @@ import {
   runAction as applyAction,
 } from '@/api/backend-service'
 import type { EntryRow } from '@/data/types'
+import EmergencyLaunchPanel from '@/components/EmergencyLaunchPanel.vue'
 
 const props = defineProps<{ moduleKey: string }>()
 const meta = moduleMeta(props.moduleKey)

@@ -11,6 +11,22 @@
     <p v-else-if="state === 'loading'" role="status">正在加载风险数据…</p>
 
     <template v-if="state === 'ready'">
+      <!-- EW-782 预警依据演练入口：从预警详情进入依据视图 -->
+      <div class="scenario-banner" data-testid="ew782-banner">
+        <div class="scenario-banner-text">
+          <strong>EW-782 预警依据核对演练</strong>
+          <p>
+            指挥员甲已从预警详情领出 EV-83 两段便道证据（EP-614 尚未启动）；
+            EV-84 补报后核验席撤回一段资格、另一段已证；指挥员乙可用仍有效段提交申请，
+            本班只能派一份方案；邻点 HP-73109 的同名便道不得充当证据。
+          </p>
+        </div>
+        <RouterLink class="btn primary scenario-banner-btn" to="/risk/warning/EW-782/evidence"
+                    data-testid="ew782-open-evidence">
+          进入预警依据视图
+        </RouterLink>
+      </div>
+
       <!-- 风险分布卡片 -->
       <div class="stat-row">
         <article class="stat-card">
@@ -79,7 +95,7 @@
       <h3 style="margin-top: 24px;">活跃预警详情</h3>
       <div v-if="data.active_warning_details.length" class="table-scroll"><table class="data-table">
         <thead>
-          <tr><th>预警编号</th><th>隐患点</th><th>预警等级</th><th>影响范围</th><th>发布时间</th></tr>
+          <tr><th>预警编号</th><th>隐患点</th><th>预警等级</th><th>影响范围</th><th>发布时间</th><th>预警依据</th></tr>
         </thead>
         <tbody>
           <tr v-for="w in data.active_warning_details" :key="w.id">
@@ -88,6 +104,12 @@
             <td><strong :style="{ color: w['预警等级'] === '红色' ? 'red' : 'orange' }">{{ w['预警等级'] }}</strong></td>
             <td>{{ w['影响范围'] }}</td>
             <td>{{ w['发布时间'] }}</td>
+            <td>
+              <RouterLink class="link" :to="`/risk/warning/${encodeURIComponent(String(w['预警编号']))}/evidence`"
+                          :data-testid="`evidence-entry-${w['预警编号']}`">
+                核对依据 / 领用
+              </RouterLink>
+            </td>
           </tr>
         </tbody>
       </table></div>

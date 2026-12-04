@@ -251,3 +251,180 @@ h2 {
     max-height: 90dvh;
   }
 }
+
+/* ═══════════════════════════════════════════════════════════════
+   预警依据视图 / 应急方案启动办理面板（EW-782 场景）
+   ═══════════════════════════════════════════════════════════════ */
+.muted { color: var(--muted); font-size: 12px; }
+.block { display: block; margin-top: 2px; }
+.nowrap { white-space: nowrap; }
+.danger-text { color: #b42318; font-size: 12px; }
+
+.badge {
+  display: inline-block; padding: 1px 8px; border-radius: 999px;
+  font-size: 12px; line-height: 1.7; border: 1px solid transparent; white-space: nowrap;
+}
+.badge-ok { background: #e3f1e8; color: #166534; border-color: #b7dcc4; }
+.badge-warn { background: #fdf3e0; color: #92600a; border-color: #ecd3a3; }
+.badge-danger { background: #fdeaea; color: #b42318; border-color: #f0c4c0; }
+.badge-muted { background: #eef1ef; color: #50665e; border-color: #cfdbd5; }
+.badge-level { background: #fff4e5; color: #c2410c; border-color: #f5cf9e; font-weight: 700; }
+
+.feedback-banner, .error-banner {
+  border-radius: 8px; padding: 10px 14px; font-size: 13px; margin: 10px 0;
+  border: 1px solid;
+}
+.feedback-banner.ok, .error-banner { background: #e3f1e8; color: #166534; border-color: #b7dcc4; }
+.feedback-banner.err { background: #fdeaea; color: #b42318; border-color: #f0c4c0; }
+.error-banner .btn { margin-left: 8px; min-height: auto; padding: 2px 10px; }
+
+.back-link { margin-bottom: 10px; min-height: auto !important; padding: 4px 10px; font-size: 13px; }
+.evidence-head { align-items: flex-end; }
+
+/* 风险仪表板场景入口横幅 */
+.scenario-banner {
+  display: flex; align-items: center; justify-content: space-between; gap: 18px;
+  background: linear-gradient(100deg, #173c32 0%, #254d40 100%);
+  color: #eef5f0; border-radius: 12px; padding: 16px 20px; margin: 14px 0 18px;
+  border: 1px solid #2f5d4c;
+}
+.scenario-banner-text strong { font-size: 16px; color: #dce9cc; }
+.scenario-banner-text p { margin: 6px 0 0; font-size: 13px; line-height: 1.7; color: #cddcd2; max-width: 900px; }
+.scenario-banner-btn { flex: 0 0 auto; background: #dce9cc !important; border-color: #dce9cc !important; color: #163e32 !important; font-weight: 700; }
+
+/* 警次信息卡 */
+.evidence-warning-card {
+  background: #fff; border: 1px solid var(--border); border-radius: 12px;
+  padding: 16px 18px; margin: 14px 0;
+}
+.info-grid {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 22px;
+  margin: 0;
+}
+.info-grid > div { min-width: 0; }
+.info-grid .info-wide { grid-column: span 2; }
+.info-grid dt { font-size: 12px; color: var(--muted); margin-bottom: 2px; }
+.info-grid dd { margin: 0; font-size: 13px; line-height: 1.6; word-break: break-word; }
+.rule-chips {
+  display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 14px 0 0; padding: 12px 0 0;
+  border-top: 1px dashed var(--border);
+}
+.rule-chips li {
+  font-size: 12px; color: #344e40; background: #eef4ef; border: 1px solid #d3e0d7;
+  border-radius: 999px; padding: 4px 12px;
+}
+
+.evidence-stats .stat-card { position: relative; }
+.stat-unit { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
+.stat-adopt { border-top-color: #2f9e63; }
+.stat-pending { border-top-color: #d9931f; }
+.stat-withdrawn { border-top-color: #d24b3e; }
+.stat-excluded { border-top-color: #8a978f; }
+.stat-winner .stat-value { font-size: 18px; line-height: 1.4; }
+
+/* 四类分段面板 */
+.evidence-cat-grid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 16px 0;
+}
+.cat-panel {
+  background: #fff; border: 1px solid var(--border); border-radius: 12px;
+  padding: 14px 16px; border-top: 4px solid #708c70; min-width: 0;
+}
+.cat-adoptable { border-top-color: #2f9e63; }
+.cat-pending { border-top-color: #d9931f; }
+.cat-withdrawn { border-top-color: #d24b3e; }
+.cat-excluded { border-top-color: #8a978f; }
+.cat-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.cat-head h3 { margin: 0; font-size: 16px; display: flex; align-items: center; gap: 8px; }
+.cat-count { font-size: 12px; color: var(--muted); white-space: nowrap; }
+.cat-hint { font-size: 12px; color: var(--muted); line-height: 1.6; margin: 8px 0 10px; }
+.dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex: 0 0 auto; }
+.dot-ok { background: #2f9e63; }
+.dot-warn { background: #d9931f; }
+.dot-danger { background: #d24b3e; }
+.dot-muted { background: #8a978f; }
+.cat-panel .data-table { font-size: 12px; }
+.cat-panel .data-table th, .cat-panel .data-table td { padding: 8px; }
+.withdraw-reason, .exclude-reason { color: #7a2e26; font-size: 12px; line-height: 1.55; }
+
+/* 区块 */
+.evidence-section {
+  background: #fff; border: 1px solid var(--border); border-radius: 12px;
+  padding: 14px 16px; margin: 16px 0;
+}
+.section-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+.section-head h3 { margin: 0; font-size: 17px; }
+.section-note { font-size: 12px; color: var(--muted); margin: 4px 0 0; max-width: 760px; line-height: 1.6; }
+
+/* 覆盖 chips */
+.chip {
+  display: inline-block; margin: 2px 6px 2px 0; padding: 2px 9px; border-radius: 6px;
+  font-size: 12px; background: #eef1ef; border: 1px solid #cfdbd5; color: #344e40;
+  max-width: 100%;
+}
+.chip em { font-style: normal; color: var(--muted); }
+.chip-ok { background: #e3f1e8; border-color: #b7dcc4; color: #166534; }
+.chip-danger { background: #fdeaea; border-color: #f0c4c0; color: #b42318; }
+.reason-text { color: #8a2b22; font-size: 12px; line-height: 1.6; }
+.reason-box {
+  background: #fdf3e0; border: 1px solid #ecd3a3; color: #7c4a06;
+  border-radius: 8px; padding: 10px 12px; font-size: 13px; margin: 10px 0; line-height: 1.6;
+}
+
+/* 弹窗内分段选择 */
+.modal-wide { width: min(880px, 100%); }
+.modal-tip { font-size: 13px; color: var(--muted); line-height: 1.7; margin: 6px 0 14px; }
+.modal textarea, .modal select {
+  width: 100%; border: 1px solid #9eafa4; border-radius: 6px; padding: 8px;
+  font: inherit; background: #fff;
+}
+.segment-picker { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 8px; }
+.segment-option {
+  display: flex; gap: 8px; align-items: flex-start; border: 1px solid var(--border);
+  border-radius: 8px; padding: 8px 10px; font-size: 12px; line-height: 1.6; cursor: pointer;
+  background: #fbfcfb;
+}
+.segment-option:hover { border-color: #708c70; }
+.segment-option input { margin-top: 3px; }
+.segment-option[data-status='已撤回'] { background: #fdf3f2; border-color: #f0c4c0; }
+.segment-option[data-status='待核'] { background: #fffaf0; border-color: #ecd3a3; }
+.segment-option[data-usable='false'] { opacity: 0.75; }
+.launch-check-list { display: grid; gap: 8px; margin: 10px 0; }
+.launch-check-list .segment-option .block { margin-top: 2px; }
+
+/* 工作台启动面板 */
+.launch-panel {
+  background: #fff; border: 1px solid var(--border); border-radius: 12px;
+  padding: 16px 18px; margin: 16px 0 22px; border-top: 4px solid #175849;
+}
+.launch-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.launch-head h3 { margin: 0 0 4px; font-size: 19px; }
+.shift-bar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px;
+  background: #f2f6f3; border: 1px solid #d3e0d7; border-radius: 8px;
+  padding: 10px 14px; margin: 12px 0; font-size: 13px;
+}
+.shift-time { color: var(--muted); font-size: 12px; }
+.shift-winner {
+  background: #e3f1e8; border: 1px solid #b7dcc4; color: #166534;
+  border-radius: 999px; padding: 4px 14px; font-size: 13px;
+}
+.shift-empty { color: var(--muted); }
+.launch-table .btn.small { min-height: auto; padding: 4px 12px; font-size: 12px; }
+.detail-grid { margin: 8px 0 14px; }
+.modal h4 { margin: 16px 0 8px; font-size: 15px; color: #344e40; }
+.danger-btn { background: #b42318 !important; border-color: #b42318 !important; }
+
+@media (max-width: 900px) {
+  .evidence-cat-grid { grid-template-columns: 1fr; }
+  .info-grid { grid-template-columns: 1fr 1fr; }
+  .info-grid .info-wide { grid-column: span 2; }
+  .scenario-banner { flex-direction: column; align-items: stretch; }
+  .scenario-banner-btn { text-align: center; }
+}
+@media (max-width: 640px) {
+  .info-grid { grid-template-columns: 1fr; }
+  .info-grid .info-wide { grid-column: span 1; }
+}
+
+.link-danger { color: #b42318; }

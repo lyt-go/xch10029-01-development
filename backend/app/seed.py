@@ -3,6 +3,13 @@ from __future__ import annotations
 
 from typing import Any
 
+from app.scenario_seed import (
+    SCENARIO_HAZARD_POINTS,
+    SCENARIO_PLANS,
+    SCENARIO_ROWS,
+    SCENARIO_WARNINGS,
+)
+
 SEED_ROWS: dict[str, list[dict[str, Any]]] = {
     "hazard_point": [
         {
@@ -528,3 +535,10 @@ SEED_ROWS: dict[str, list[dict[str, Any]]] = {
         },
     ],
 }
+
+# ── EW-782 预警依据演练场景：向既有模块追加场景行，并注册依据域新集合 ─────────
+SEED_ROWS["hazard_point"].extend(SCENARIO_HAZARD_POINTS)
+SEED_ROWS["early_warning"].extend(SCENARIO_WARNINGS)
+SEED_ROWS["emergency_plan"].extend(SCENARIO_PLANS)
+for _key, _rows in SCENARIO_ROWS.items():
+    SEED_ROWS.setdefault(_key, _rows)

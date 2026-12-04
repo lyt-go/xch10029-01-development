@@ -45,6 +45,45 @@ class Store:
             finally:
                 self.active.reset(token)
 
+    @contextmanager
+    def edit_domain(self, modules):
+        """一个事务内同时读写多个模块；yield 出 ``{module: records}`` 可变快照。
+
+        预警依据领用、分段资格、方案启动横跨 evidence_segment /
+        evidence_requisition / plan_launch_record / emergency_plan 等集合，
+        必须与「本班唯一启动方案」的判定在同一把写锁内完成，避免并发启动竞态。
+        """
+        module_names = list(modules)
+        with closing(self.connect()) as db, db:
+            db.execute("BEGIN IMMEDIATE")
+            loaded = {name: self.read(db, name) for name in module_names}
+            token = self.active.set((db, "__domain__", loaded))
+            try:
+                yield loaded
+                for name, records in loaded.items():
+                    db.execute(
+                        "UPDATE modules SET records=? WHERE name=?",
+                        (json.dumps(records, ensure_ascii=False), name),
+                    )
+            finally:
+                self.active.reset(token)
+
+    def reset_to_seed(self):
+        """把全部模块恢复为 seed.py 的初始示例数据（演练场景重播用）。"""
+        import copy
+
+        with closing(self.connect()) as db, db:
+            db.execute("BEGIN IMMEDIATE")
+            for name, rows in SEED_ROWS.items():
+                db.execute(
+                    "INSERT OR IGNORE INTO modules (name, records) VALUES (?, ?)",
+                    (name, json.dumps(rows, ensure_ascii=False)),
+                )
+                db.execute(
+                    "UPDATE modules SET records=? WHERE name=?",
+                    (json.dumps(copy.deepcopy(rows), ensure_ascii=False), name),
+                )
+
     @staticmethod
     def read(db, module):
         row = db.execute(
@@ -59,6 +98,10 @@ class Store:
         active = self.active.get()
         if active:
             db, current, records = active
+            if current == "__domain__":
+                if module in records:
+                    return records[module]
+                return self.read(db, module)
             return records if module == current else self.read(db, module)
         with closing(self.connect()) as db:
             return self.read(db, module)
